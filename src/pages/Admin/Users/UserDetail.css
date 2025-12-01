@@ -1,0 +1,51 @@
+/* User detail styles to match admin mock */
+.user-detail-page { padding: 24px; }
+.user-actions { display:flex; justify-content:flex-end; margin-bottom:12px }
+.btn { display:inline-block; padding:8px 12px; border-radius:6px; text-decoration:none; font-size:0.95rem }
+.btn-green { background: var(--brand, #2dbf4e); color:#fff }
+.btn-sm { padding:6px 10px; font-size:0.9rem; border-radius:6px }
+
+/* Override global .btn-green width from other components (e.g., aside) */
+.user-actions .btn-green { width: auto; padding:8px 12px; display:inline-block }
+.orders-table .btn-green { padding:6px 10px }
+
+.user-card { background:#fff; border-radius:8px; padding:20px; box-shadow:0 1px 4px rgba(0,0,0,0.06); border:1px solid #eee }
+.user-main { display:flex; align-items:center; justify-content:space-between; gap:20px }
+.user-info { flex:1 }
+.user-name { margin:0 0 8px 0; font-size:28px }
+.user-email { margin:6px 0 }
+.user-meta { margin:6px 0; color:#555 }
+
+.user-avatar-wrap { width:160px; display:flex; justify-content:center }
+.user-avatar { width:160px; height:160px; object-fit:cover; border-radius:50%; border:6px solid #fff; box-shadow:0 2px 8px rgba(0,0,0,0.08) }
+
+.user-orders { margin-top:18px }
+.orders-table-wrap { overflow:visible }
+.orders-table { width:100%; border-collapse:collapse; margin-top:8px; table-layout:fixed }
+.orders-table thead th { text-align:left; padding:10px 8px; border-bottom:1px solid #eee; font-weight:700 }
+.orders-table tbody td { padding:8px 8px; border-bottom:1px solid #f7f7f7; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.orders-table tbody td:nth-child(2), .orders-table tbody td:nth-child(3) { width:160px }
+.orders-table tbody td:nth-child(1) { width:120px }
+
+/* compact order detail button */
+.order-btn { padding:6px 8px; min-width:78px; font-size:0.85rem }
+
+/* paginator styles */
+.orders-paginator{ display:flex; justify-content:flex-end; gap:8px; margin-top:10px }
+.orders-paginator .page{ background:#f2f2f2; border:0; padding:6px 10px; border-radius:6px; cursor:pointer }
+.orders-paginator .page.active{ background:var(--brand,#2dbf4e); color:#fff }
+
+/* Force compact buttons on this page (override global full-width rules) */
+.user-action-btn, .order-btn { width: auto !important; display: inline-block; }
+.user-action-btn { padding:6px 10px; min-width:100px }
+.order-link { color:#2dbf4e; font-weight:700; text-decoration:none }
+.order-id { color:#2dbf4e }
+
+/* consistent brand color is applied via .btn-green */
+
+/* small responsive */
+@media (max-width:800px){
+  .user-main { flex-direction:column; align-items:flex-start }
+  .user-avatar-wrap { width:120px }
+  .user-avatar { width:120px; height:120px }
+}

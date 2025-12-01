@@ -1,0 +1,26 @@
+/* Orders admin list styles (matches mock design) */
+.orders-admin-container{ padding:24px }
+.orders-admin-container h3{ margin:0 0 12px 0 }
+
+.orders-controls{ display:flex; gap:12px; margin-bottom:14px; align-items:center }
+.orders-search{ flex:1; padding:10px 12px; border-radius:8px; border:1px solid #e6e6e6 }
+.btn-search{ background:var(--brand,#2dbf4e); color:#fff; border:0; padding:10px 14px; border-radius:8px; cursor:pointer }
+
+.orders-table-wrap{ background:#fff; border-radius:8px; padding:8px; border:1px solid #eee }
+.orders-table{ width:100%; border-collapse:collapse }
+.orders-table thead th{ text-align:left; padding:12px 16px; font-weight:700; border-bottom:1px solid #f2f2f2 }
+.orders-table tbody td{ padding:12px 16px; border-bottom:1px solid #f7f7f7 }
+.order-id .order-link{ color:var(--brand,#2dbf4e); font-weight:700; text-decoration:none }
+.status-pagado{ color:#2dbf4e; font-weight:700 }
+.status-pendiente{ color:#e03a3a; font-weight:700 }
+
+.btn-ver{ background:var(--brand,#2dbf4e); color:#fff; padding:6px 10px; border-radius:6px; text-decoration:none }
+
+.orders-paginator{ display:flex; justify-content:flex-end; gap:8px; margin-top:12px }
+.orders-paginator .page{ background:#f7f7f7; border:0; padding:6px 10px; border-radius:6px; cursor:pointer }
+.orders-paginator .page.active{ background:var(--brand,#2dbf4e); color:#fff }
+
+@media (max-width:900px){
+  .orders-controls{ flex-direction:column; align-items:stretch }
+  .orders-search{ width:100% }
+}

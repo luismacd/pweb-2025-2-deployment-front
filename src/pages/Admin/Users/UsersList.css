@@ -1,0 +1,28 @@
+/* Styles for Admin Users list (UsersList.jsx) - matches mock layout */
+.users-list-container{ padding:24px; background:transparent }
+.users-list-header{ display:flex; gap:12px; align-items:center; margin-bottom:16px }
+.users-list-header h2{ flex:1; margin:0; font-size:20px }
+.users-search{ display:flex; gap:8px; align-items:center }
+.users-search input{ padding:10px 12px; border-radius:6px; border:1px solid #e6e6e6; width:420px }
+.users-search button{ background:var(--brand,#2c7a2c); color:#fff; border:0; padding:10px 14px; border-radius:6px; cursor:pointer }
+
+.users-table{ width:100%; background:#fff; border-radius:8px; border-collapse:collapse; overflow:hidden; box-shadow:0 1px 0 rgba(0,0,0,0.04) }
+.users-table thead th{ text-align:left; padding:14px 16px; font-weight:700; border-bottom:1px solid #f2f2f2 }
+.users-table tbody td{ padding:12px 16px; border-bottom:1px solid #f7f7f7 }
+.users-table tbody tr:nth-child(odd){ background:#fff }
+.users-table tbody tr:nth-child(even){ background:#fafafa }
+.user-avatar{ width:40px; height:40px; border-radius:50%; object-fit:cover; margin-right:12px }
+.user-name-cell{ display:flex; align-items:center }
+.estado-activo{ color:#2dbf4e; font-weight:700 }
+.estado-inactivo{ color:#e03a3a; font-weight:700 }
+.action-btn{ background:#3aa423; color:#fff; border:0; padding:8px 12px; border-radius:6px; cursor:pointer; margin-left:8px }
+.action-btn.ghost{ background:#fff; color:#3aa423; border:2px solid #3aa423 }
+
+.users-paginator{ display:flex; justify-content:flex-end; align-items:center; gap:8px; margin-top:12px }
+.users-paginator .page{ background:#f7f7f7; border:0; padding:6px 10px; border-radius:6px; cursor:pointer }
+.users-paginator .page.active{ background:var(--brand,#2c7a2c); color:#fff }
+
+@media (max-width:900px){
+  .users-search input{ width:200px }
+  .users-table thead th:nth-child(3), .users-table td:nth-child(3){ display:none }
+}

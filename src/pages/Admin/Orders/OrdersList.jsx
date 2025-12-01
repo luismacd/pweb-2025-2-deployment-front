@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { fetchOrders } from '../../../api/ordersApi'
 import { useAuth } from '../../../context/AuthContext'
+import './OrdersAdmin.css'
 
 export default function OrdersList(){
   const { token } = useAuth()
@@ -29,24 +30,33 @@ export default function OrdersList(){
   },[token])
 
   return (
-    <div className='container'>
+    <div className='orders-admin-container'>
       <h2>Listado de Órdenes</h2>
       {loading && <p>Cargando órdenes...</p>}
       {error && <p style={{color:'red'}}>Error: {error}</p>}
-      <table style={{width:'100%',background:'#fff'}}>
-        <thead><tr><th>ID</th><th>Usuario</th><th>Total</th><th>Estado</th><th>Acciones</th></tr></thead>
-        <tbody>
-          {ordenes.map(o=> (
-            <tr key={o.id}>
-              <td>{o.id}</td>
-              <td>{o.usuarioId || o.usuario || (o.user && o.user.id) || '—'}</td>
-              <td>S/ {o.total}</td>
-              <td>{o.estado}</td>
-              <td><Link to={`/admin/ordenes/${o.id}`}>Ver</Link></td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+
+      <div className='orders-table-wrap'>
+        <table className='orders-table'>
+          <thead><tr><th>#ORDEN</th><th>Usuario</th><th>Total</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody>
+            {ordenes.map(o=> (
+              <tr key={o.id}>
+                <td className='order-id'><Link to={`/admin/ordenes/${o.id}`} className='order-link'>#{o.id}</Link></td>
+                <td>{o.usuarioId || o.usuario || (o.user && o.user.nombre) || '—'}</td>
+                <td>{o.total ? `S/${o.total}` : ''}</td>
+                {
+                  (() => {
+                    const st = (o.estado || '').toLowerCase()
+                    const cls = (st.includes('pag') || st.includes('entreg')) ? 'status-pagado' : 'status-pendiente'
+                    return <td className={cls}>{o.estado}</td>
+                  })()
+                }
+                <td><Link to={`/admin/ordenes/${o.id}`} className='btn-ver'>Ver detalle</Link></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   )
 }
