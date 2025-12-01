@@ -6,7 +6,7 @@ function AdminSummary({ range }) {
   const [summary, setSummary] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
-  const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4000";
+  const API_URL = import.meta.env.VITE_API_URL || "https://pweb-2025-2-api-cxdmbehxehcqe6gw.canadacentral-01.azurewebsites.net/";
 
   useEffect(() => {
     let cancelled = false;

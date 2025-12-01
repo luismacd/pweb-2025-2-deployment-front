@@ -4,7 +4,7 @@ import { useUser } from "../../components/context/UserContext";
 
 function ListaOrdenes() {
 	const { user } = useUser();
-	const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4000";
+	const API_URL = import.meta.env.VITE_API_URL || "https://pweb-2025-2-api-cxdmbehxehcqe6gw.canadacentral-01.azurewebsites.net/";
 
 	const [ordenes, setOrdenes] = useState([]);
 	const [busqueda, setBusqueda] = useState("");

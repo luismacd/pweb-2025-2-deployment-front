@@ -1,4 +1,4 @@
-export const BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:4000';
+export const BASE_URL = import.meta.env.VITE_API_BASE_URL || 'https://pweb-2025-2-api-cxdmbehxehcqe6gw.canadacentral-01.azurewebsites.net/';
 
 export function authHeaders(token) {
   // If token not provided, try reading from localStorage so callers don't have to pass it everywhere
